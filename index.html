@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MTN MoMo Mini App (Sandbox)</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>MTN MoMo Mini App (Sandbox)</h1>
+
+    <section class="card">
+      <h2>Demo Auth</h2>
+      <div class="row">
+        <input id="email" placeholder="email" />
+        <input id="password" placeholder="password" type="password" />
+        <button id="btnRegister">Register</button>
+        <button id="btnLogin">Login</button>
+        <span id="authStatus"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Request To Pay (Collection)</h2>
+      <div class="row">
+        <input id="rtp_msisdn" placeholder="Payer MSISDN e.g. 256774290781" />
+        <input id="rtp_amount" placeholder="Amount" type="number" min="1" />
+        <input id="rtp_currency" placeholder="Currency (e.g. ZAR)" value="ZAR" />
+        <button id="btnRTP">Request Payment</button>
+      </div>
+      <div id="rtpResult" class="muted"></div>
+    </section>
+
+    <section class="card">
+      <h2>Send Money (Disbursement)</h2>
+      <div class="row">
+        <input id="send_msisdn" placeholder="Payee MSISDN" />
+        <input id="send_amount" placeholder="Amount" type="number" min="1" />
+        <input id="send_currency" placeholder="Currency (e.g. ZAR)" value="ZAR" />
+        <button id="btnSend">Send</button>
+      </div>
+      <div id="sendResult" class="muted"></div>
+    </section>
+
+    <section class="card">
+      <h2>Transactions</h2>
+      <button id="btnRefresh">Refresh</button>
+      <ul id="txList"></ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
