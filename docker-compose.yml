@@ -2,12 +2,12 @@ version: '3.8'
 services:
   backend:
     build:
-      context: ./backend
+      context: .
       dockerfile: Dockerfile
     ports:
       - "4000:4000"
     env_file:
-      - backend/.env
+      - .env
     volumes:
       - backend_data:/app/data
   web:
@@ -15,7 +15,7 @@ services:
     working_dir: /site
     command: bash -lc "python -m http.server 5500"
     volumes:
-      - ./frontend:/site/frontend:ro
+      - .:/site:ro
     ports:
       - "5500:5500"
 volumes:
